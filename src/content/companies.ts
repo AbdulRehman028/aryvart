@@ -212,6 +212,13 @@ export const company: Company = {
     },
   ],
 };
+/** Supplied by the owner on 28 December 2026. */
+export const contactDetails = {
+  street: "44, rue de Terre Neuve",
+  postalCode: "75020",
+  city: "Paris",
+  email: "contact@aryvart.com",
+};
 export const companies = { aryvart: company };
 export const ecosystem = [
   {

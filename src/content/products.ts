@@ -56,3 +56,11 @@ export const products = [
     group: "marketplace",
   },
 ] as const;
+
+export type ProductName = (typeof products)[number]["name"];
+/** Public product websites supplied by the owner. */
+export const productSites: Partial<Record<ProductName, string>> = {
+  "Easy Interviewer": "https://easyinterviewer.com/",
+  "Email Validation": "https://checkmaily.vercel.app/",
+  BestKaam: "https://www.bestkaam.com/",
+};

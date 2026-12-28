@@ -1,27 +1,23 @@
-# Standalone extraction verification
+# Verification
 
-Verified locally on 28 December 2026.
+Redesign checked locally on 28 December 2026. This is not a production deployment.
 
-## Extraction checks
+| Check                                        | How to repeat it                                                                     |
+| -------------------------------------------- | ------------------------------------------------------------------------------------ |
+| Repository boundary, lint, types, unit tests | `pnpm check:boundary`, `pnpm lint`, `pnpm typecheck`, `pnpm test`                    |
+| Production build                             | `pnpm build`                                                                         |
+| Browser journeys                             | `pnpm test:e2e` in Chromium, Firefox and WebKit                                      |
+| Accessibility                                | axe on all 10 English and 10 French pages, in the browser tests                      |
+| Layout                                       | No sideways scrolling at 320px on all 20 pages; homepage also at 390, 768 and 1440px |
+| Still and 3D ring                            | Opening poses differ by under 1% of pixels at 1585px and 390px wide                  |
 
-Aryvart was extracted into this independent repository from `WebREdesign/apps/aryvart` and the shared source it used. The editorial European visual design, 3D delivery-network animation, bilingual English and review-gated French routes, document-navigation locale switcher, independent product directory and all 10 English + 10 French content URLs were preserved. ViryCloud and CloudNausor page implementations, offshore staffing offers and workspace imports were removed. Footer ecosystem links remain external references.
+Run one browser per server with one worker. Heavier parallel runs caused timeouts on the development computer.
 
-| Check                                    | Result                                                                            |
-| ---------------------------------------- | --------------------------------------------------------------------------------- |
-| Self-contained install and lockfile      | Passed (`pnpm@10.33.4`, Node.js `24.x`)                                           |
-| Source/configuration boundary audit      | Passed: 48 files, no parent imports or workspace dependencies                     |
-| Installed runtime dependency locations   | All resolve inside this repository                                                |
-| ESLint                                   | Passed without warnings                                                           |
-| TypeScript and generated route types     | Passed                                                                            |
-| Unit/component/security/transport tests  | 25 passed (including `ARYVART_FRENCH_APPROVED` indexing and sitemap gating)       |
-| Independent production build             | Passed (26 static/dynamic routes compiled cleanly across `/en` and `/fr`)         |
-| Browser tests: Chromium, Firefox, WebKit | 15 passed; none failed, skipped or flaky                                          |
-| Content routes                           | All 10 English routes verified (HTTP 200); `/en/staffing` and `/es` return 404    |
-| French review edition                    | EN -> FR switch, `<html lang="fr">`, `noindex` robots meta and `/fr/contact` pass |
-| Accessibility                            | No axe violations in the tested homepage and contact journeys                     |
-| Responsive layouts                       | No horizontal overflow at tested 320, 390, 768 and 1440px widths                  |
-| Git exclusions                           | Dependencies, build output, environment files and test results ignored            |
+Not tested on physical phones.
 
-The browser suite uses this repository's production server on port 3500 and stops it afterwards. The original preview on port 3000 was preserved. Browser screenshots and the machine-readable report are generated in ignored `test-results/`.
+## Before launch
 
-This is local verification, not a production deployment. Configure the contact webhook, review legal/privacy details, approve French translations (`ARYVART_FRENCH_APPROVED=true` only after business review) and set the public canonical origin before public release. No external Git remote was created or pushed.
+- Set `CONTACT_WEBHOOK_URL`. Until then the form reports that enquiries cannot be sent.
+- Complete the legal and privacy details.
+- Approve the redrawn logo, the English copy and the platform logos.
+- Review the French edition, then set `ARYVART_FRENCH_APPROVED=true`. It stays hidden from search engines until then.

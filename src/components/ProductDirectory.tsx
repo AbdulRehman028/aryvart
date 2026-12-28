@@ -1,12 +1,24 @@
 "use client";
+import Link from "next/link";
 import { useState } from "react";
 import {
-  products,
   frenchProducts,
+  getHome,
   getMessages,
-  type Locale,
+  products,
+  productSites,
   type Brand,
+  type Locale,
 } from "@/content";
+import { Icon } from "./ring/Icon";
+import { ProductArt } from "./ring/ProductArt";
+
+const tones: Record<string, string> = {
+  "Easy Interviewer": "magenta",
+  "Email Validation": "yellow",
+  "AI Sales Calling": "orange",
+  "AI Receptionist": "blue",
+};
 
 export function ProductDirectory({
   locale,
@@ -19,6 +31,7 @@ export function ProductDirectory({
 }) {
   void brand;
   const t = getMessages(locale);
+  const home = getHome(locale);
   const [filter, setFilter] = useState("all");
   const data = locale === "fr" ? frenchProducts : products;
   const filters = [
@@ -30,10 +43,11 @@ export function ProductDirectory({
   return (
     <div className="product-directory">
       {!preview && (
-        <div className="product-filters" aria-label={t.portfolio}>
+        <div className="filters" role="group" aria-label={t.portfolio}>
           {filters.map(([value, label]) => (
             <button
               key={value}
+              type="button"
               aria-pressed={filter === value}
               onClick={() => setFilter(value)}
             >
@@ -42,37 +56,47 @@ export function ProductDirectory({
           ))}
         </div>
       )}
-      <div className={preview ? "product-list preview" : "product-list"}>
+      <div className="posters">
         {data
           .filter((item) => filter === "all" || item.group === filter)
           .slice(0, preview ? 4 : undefined)
-          .map((product, index) => (
-            <article className="product-row" key={product.name}>
-              <div
-                className={`product-symbol symbol-${index % 4}`}
-                aria-hidden="true"
+          .map((product) => {
+            const tone = tones[product.name];
+            const site = productSites[product.name];
+            return (
+              <article
+                className={`poster tone-${tone ?? "plain"}`}
+                key={product.name}
               >
-                {["✳", "≋", "◉", "⌘"][index % 4]}
-              </div>
-              <div className="product-name">
-                <span className="eyebrow">{product.category}</span>
-                <h3>{product.name}</h3>
-                {product.status === "In development" && (
-                  <span className="development">{t.development}</span>
-                )}
-              </div>
-              <p>{product.description}</p>
-              <div className="product-links">
-                <a
-                  className="text-link"
-                  href={`/${locale}/contact?interest=products&product=${encodeURIComponent(product.name)}`}
-                >
-                  {t.productRequest}
-                  <span className="sr-only">: {product.name}</span>
-                </a>
-              </div>
-            </article>
-          ))}
+                <ProductArt name={product.name} locale={locale} />
+                <div className="poster-copy">
+                  <p className="poster-kind">
+                    {product.category}
+                    {product.status === "In development" && (
+                      <span className="development">{t.development}</span>
+                    )}
+                  </p>
+                  <h3>{product.name}</h3>
+                  <p>{product.description}</p>
+                  <div className="poster-links">
+                    <Link
+                      href={`/${locale}/contact?interest=products&product=${encodeURIComponent(product.name)}`}
+                    >
+                      {t.productRequest}
+                      <span className="sr-only">: {product.name}</span>
+                    </Link>
+                    {site && (
+                      <a href={site}>
+                        {home.products.visit}
+                        <span className="sr-only">: {product.name}</span>
+                        <Icon name="out" />
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </article>
+            );
+          })}
       </div>
     </div>
   );

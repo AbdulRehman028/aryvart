@@ -1,0 +1,180 @@
+/* Flat metro lines in the ring's colours. One unit is 1/560 of the width. */
+.line-art {
+  position: relative;
+  justify-self: center;
+  width: 100%;
+  max-width: 600px;
+  aspect-ratio: 560 / 460;
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.25;
+  container-type: inline-size;
+}
+.lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.line-gap {
+  stroke: var(--tone);
+}
+.train {
+  fill: none;
+  stroke-dasharray: 2.6 97.4;
+  stroke-linecap: round;
+  animation: train 9s linear infinite;
+}
+.train.is-back {
+  animation-direction: reverse;
+}
+@keyframes train {
+  from {
+    stroke-dashoffset: 100;
+  }
+}
+.stop {
+  --u: calc(100cqw / 560);
+  position: absolute;
+  top: calc(var(--y) * var(--u));
+  left: calc(var(--x) * var(--u));
+  display: grid;
+  place-items: center;
+  translate: -50% -50%;
+}
+.tile {
+  width: calc(64 * var(--u));
+  height: calc(64 * var(--u));
+  border-radius: calc(20 * var(--u));
+  background: #fff;
+}
+.tile-large {
+  width: calc(92 * var(--u));
+  height: calc(92 * var(--u));
+  border-radius: calc(28 * var(--u));
+}
+.stop > svg:not(.person) {
+  width: 52%;
+  height: 52%;
+}
+.tile-face .person {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+.stop-label {
+  position: absolute;
+  left: calc(100% + 16 * var(--u));
+  color: var(--on);
+  font-family: var(--display);
+  font-size: max(1rem, 23 * var(--u));
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.label-below .stop-label,
+.label-above .stop-label {
+  left: 0;
+}
+.label-below .stop-label {
+  top: calc(100% + 12 * var(--u));
+}
+.label-above .stop-label {
+  bottom: calc(100% + 12 * var(--u));
+}
+.interchange {
+  gap: calc(14 * var(--u));
+  padding: calc(17 * var(--u)) calc(15 * var(--u));
+  border-radius: 99px;
+  background: #fff;
+}
+.interchange i {
+  width: calc(16 * var(--u));
+  height: calc(16 * var(--u));
+  border-radius: 50%;
+  background: var(--ink);
+}
+.dot {
+  width: calc(60 * var(--u));
+  height: calc(60 * var(--u));
+  border: calc(13 * var(--u)) solid var(--ink);
+  border-radius: 50%;
+  background: #fff;
+}
+.dot-large {
+  width: calc(82 * var(--u));
+  height: calc(82 * var(--u));
+  border: 0;
+}
+.stop-card {
+  position: absolute;
+  top: calc(100% + 24 * var(--u));
+  padding: 7px 14px;
+  border-radius: 12px;
+  background: #fff;
+  font-size: 0.9375rem;
+  text-align: center;
+  white-space: nowrap;
+}
+.stop-card b {
+  display: block;
+  font-family: var(--display);
+  font-size: 1.0625rem;
+}
+.place-aryvart .stop-card {
+  top: auto;
+  bottom: calc(100% + 24 * var(--u));
+}
+.line-art-contact .dot {
+  border: calc(15 * var(--u)) solid var(--ink);
+}
+.say {
+  grid-auto-flow: column;
+  justify-content: start;
+  gap: 12px;
+  width: calc(400 * var(--u));
+}
+.say b {
+  padding: 12px 17px;
+  border-radius: 6px 18px 18px;
+  background: var(--ink);
+  color: #fff;
+  font-size: max(0.875rem, 18 * var(--u));
+  font-weight: 600;
+  text-wrap: balance;
+}
+.say-reply {
+  justify-content: end;
+}
+.say-reply b {
+  border-radius: 18px 18px 6px;
+  background: #fff;
+  color: var(--ink);
+}
+.say .person {
+  width: calc(74 * var(--u));
+  height: calc(74 * var(--u));
+  background: #fff;
+}
+.hub {
+  width: calc(292 * var(--u));
+  height: calc(292 * var(--u));
+  border-radius: 50%;
+  background: radial-gradient(#fff 56%, transparent 57%);
+  text-align: center;
+}
+.hub > * {
+  grid-area: 1 / 1;
+}
+.hub.stop > svg {
+  width: 100%;
+  height: 100%;
+}
+.hub b {
+  max-width: 5.2em;
+  font-family: var(--display);
+  font-size: calc(31 * var(--u));
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  text-wrap: balance;
+}

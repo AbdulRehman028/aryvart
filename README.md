@@ -1,6 +1,6 @@
 # Aryvart
 
-Standalone corporate website for Aryvart. This repository contains its complete Next.js application, English and French content, design system, 3D delivery-network animation, API handler and tests. It has no dependency on the original WebREdesign monorepo or either other company's application.
+Standalone corporate website for Aryvart. This repository contains its complete Next.js application, English and French content, design system, 3D logo-ring animation, API handler and tests. It has no dependency on the original WebREdesign monorepo or either other company's application.
 
 ## Run locally
 
@@ -29,18 +29,20 @@ Browser tests start this repository's production build on port 3500 and stop it 
 
 ## Structure
 
-| Path              | Purpose                                                         |
-| ----------------- | --------------------------------------------------------------- |
-| `app/`            | Page routes, metadata, social images and contact API            |
-| `src/content/`    | Aryvart English & French company, page, product and UI content  |
-| `src/components/` | Layout, navigation, forms, product directory and landing page   |
-| `src/animations/` | Reveal interactions and 3D delivery network with reduced motion |
-| `src/styles/`     | Foundation and Aryvart styles                                   |
-| `src/lib/`        | SEO, French approval gating, validation and enquiry delivery    |
-| `src/config/`     | Security headers                                                |
-| `tests/`          | Unit, component and browser tests                               |
+| Path              | Purpose                                                        |
+| ----------------- | -------------------------------------------------------------- |
+| `app/`            | Page routes, metadata, social images and contact API           |
+| `src/content/`    | Aryvart English & French company, page, product and UI content |
+| `src/components/` | Layout, navigation, forms, product directory and landing page  |
+| `src/animations/` | The 3D logo ring, its still image fallback and reduced motion  |
+| `src/styles/`     | Foundation and Aryvart styles                                  |
+| `src/lib/`        | SEO, French approval gating, validation and enquiry delivery   |
+| `src/config/`     | Security headers                                               |
+| `tests/`          | Unit, component and browser tests                              |
 
 The single-package `pnpm-workspace.yaml` establishes this folder as its own installation boundary even while stored inside another pnpm workspace. There are no workspace dependencies. The TypeScript, Tailwind and Next.js configurations point only inside this project. You can move or clone this entire folder to any location and use the same commands.
+
+See [docs/DESIGN.md](docs/DESIGN.md) for the design system, assets and how to update the ring images.
 
 ## Deployment
 

@@ -64,7 +64,8 @@ test("Aryvart: mobile navigation and enquiry", async ({ page }, testInfo) => {
   await page.getByLabel("Your name").fill("Alex Martin");
   await page.getByLabel("Work email").fill("alex@example.com");
   await page.getByLabel("Company", { exact: true }).fill("Example Company");
-  await page.getByLabel("I’m interested in").selectOption("products");
+  await page.getByRole("combobox", { name: "I’m interested in" }).click();
+  await page.getByRole("option", { name: "Product enquiry" }).click();
   await page
     .getByLabel("What would you like to explore?")
     .fill("We would like to discuss an AI software project.");

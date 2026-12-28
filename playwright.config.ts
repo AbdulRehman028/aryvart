@@ -8,7 +8,7 @@ export default defineConfig({
   reporter: [["list"], ["json", { outputFile: "test-results/results.json" }]],
   use: { trace: "retain-on-failure" },
   webServer: {
-    command: `pnpm exec next start --port ${qaPort}`,
+    command: `node node_modules/next/dist/bin/next start --port ${qaPort}`,
     url: `${qaOrigin()}/en`,
     reuseExistingServer: false,
     timeout: 120000,

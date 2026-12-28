@@ -18,6 +18,11 @@ it("renders French product directory copy when locale is fr", () => {
   expect(screen.getByRole("heading", { name: "BestKaam" })).toBeInTheDocument();
 });
 
+it("locks the placeholder form so typed text is never lost", () => {
+  render(<ContactForm locale="en" loading />);
+  expect(screen.getByLabelText("Your name")).toBeDisabled();
+});
+
 it("shows delivery unavailability instead of false success", async () => {
   vi.spyOn(globalThis, "fetch").mockResolvedValue(
     new Response(JSON.stringify({ error: "not_configured" }), { status: 503 }),
@@ -32,9 +37,8 @@ it("shows delivery unavailability instead of false success", async () => {
   fireEvent.change(screen.getByLabelText("Company"), {
     target: { value: "Example Company" },
   });
-  fireEvent.change(screen.getByLabelText("I’m interested in"), {
-    target: { value: "products" },
-  });
+  fireEvent.click(screen.getByRole("combobox", { name: "I’m interested in" }));
+  fireEvent.click(screen.getByRole("option", { name: "Product enquiry" }));
   fireEvent.change(screen.getByLabelText("What would you like to explore?"), {
     target: { value: "We would like to discuss a software implementation." },
   });
