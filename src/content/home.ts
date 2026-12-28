@@ -121,7 +121,7 @@ const en = {
     link: "Read all field notes",
     read: "Read the note",
   },
-  cta: { piece: "Your idea goes here" },
+  cta: { piece: "Ideas into Impact" },
   reach: "Reach us",
   selectHint: "Please select an area.",
   about: {
@@ -262,7 +262,7 @@ const fr: HomeContent = {
     link: "Lire toutes les notes",
     read: "Lire la note",
   },
-  cta: { piece: "Votre idée ici" },
+  cta: { piece: "De l’idée à l’impact" },
   reach: "Nous joindre",
   selectHint: "Veuillez choisir un sujet.",
   about: {
