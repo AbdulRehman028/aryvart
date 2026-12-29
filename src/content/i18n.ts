@@ -42,7 +42,12 @@ export const messages = {
     company: "Company",
     connect: "Connect",
     ecosystem: "Our ecosystem",
-    privacy: "Privacy information",
+    privacy: "Privacy Policy",
+    terms: "Terms of Service",
+    updated: "Last updated:",
+    onThisPage: "On this page",
+    backToForm: "Back to the form",
+    closePopup: "Close",
     rights: "All rights reserved.",
     back: "Back to home",
     read: "Explore our approach",
@@ -66,8 +71,9 @@ export const messages = {
     sending: "Sending…",
     required:
       "All fields are required. Do not include sensitive personal information.",
-    consent:
-      "I have read the privacy information and agree to be contacted about this enquiry.",
+    consentStart: "I agree to the",
+    consentAnd: "and",
+    consentEnd: ", and to being contacted about this enquiry.",
     options: [
       "AI solutions",
       "Software & integration",
@@ -127,7 +133,12 @@ export const messages = {
     company: "Entreprise",
     connect: "Contact",
     ecosystem: "Notre écosystème",
-    privacy: "Informations de confidentialité",
+    privacy: "Politique de confidentialité",
+    terms: "Conditions d’utilisation",
+    updated: "Dernière mise à jour :",
+    onThisPage: "Sur cette page",
+    backToForm: "Retour au formulaire",
+    closePopup: "Fermer",
     rights: "Tous droits réservés.",
     back: "Retour à l’accueil",
     read: "Découvrir notre démarche",
@@ -151,8 +162,9 @@ export const messages = {
     sending: "Envoi en cours…",
     required:
       "Tous les champs sont obligatoires. Ne transmettez aucune donnée sensible.",
-    consent:
-      "J’ai lu les informations de confidentialité et j’accepte d’être contacté au sujet de cette demande.",
+    consentStart: "J’ai lu et j’accepte la",
+    consentAnd: "et les",
+    consentEnd: ", et j’accepte d’être contacté au sujet de cette demande.",
     options: [
       "Solutions IA",
       "Logiciels et intégration",

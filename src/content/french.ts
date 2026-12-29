@@ -1,4 +1,5 @@
 import type { Company, PageContent } from "./types";
+import { frenchPolicies } from "./policies";
 
 const section = (title: string, body: string) => ({ title, body });
 const pages: PageContent[] = [
@@ -136,27 +137,7 @@ const pages: PageContent[] = [
       ),
     ],
   },
-  {
-    slug: "privacy",
-    title: "Un point de départ clair pour la confidentialité.",
-    eyebrow: "Informations du site",
-    intro:
-      "Cette notice décrit le fonctionnement technique. Les informations juridiques propres à l’entité doivent être validées avant publication.",
-    sections: [
-      section(
-        "Demandes de contact",
-        "Le formulaire recueille le nom, l’e-mail professionnel, l’entreprise, le sujet et le message. Une fois configuré, le service de contact transmet ces éléments à l’opérateur pour réponse. Ne transmettez aucune donnée sensible.",
-      ),
-      section(
-        "Cookies et stockage",
-        "Cette version n’ajoute ni outil publicitaire, ni mesure d’audience, ni stockage persistant dans le navigateur. Les prestataires d’hébergement peuvent traiter des données techniques.",
-      ),
-      section(
-        "Vos informations",
-        "L’opérateur doit préciser un contact vérifié, l’identité juridique, les durées de conservation et les modalités d’exercice des droits. Sans configuration du service, aucun envoi n’est annoncé comme réussi.",
-      ),
-    ],
-  },
+  ...frenchPolicies,
 ];
 
 export function frenchCompany(company: Company): Company {

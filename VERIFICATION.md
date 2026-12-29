@@ -18,6 +18,6 @@ Not tested on physical phones.
 ## Before launch
 
 - Set `CONTACT_WEBHOOK_URL`. Until then the form reports that enquiries cannot be sent.
-- Complete the legal and privacy details.
+- Have the Privacy Policy and Terms of Service reviewed, and add the registered company details.
 - Approve the redrawn logo, the English copy and the platform logos.
 - Review the French edition, then set `ARYVART_FRENCH_APPROVED=true`. It stays hidden from search engines until then.

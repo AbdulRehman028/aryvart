@@ -183,7 +183,10 @@ export async function SiteLayout({
                 <span>
                   © {new Date().getFullYear()} {company.name}. {t.rights}
                 </span>
-                <Link href={`/${locale}/privacy`}>{t.privacy}</Link>
+                <span className="footer-policies">
+                  <Link href={`/${locale}/privacy`}>{t.privacy}</Link>
+                  <Link href={`/${locale}/terms`}>{t.terms}</Link>
+                </span>
               </div>
             </div>
           </footer>

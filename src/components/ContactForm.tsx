@@ -2,6 +2,7 @@
 import { useState, useSyncExternalStore } from "react";
 import type { Brand, Locale } from "@/content";
 import { contactInterests, getHome, getMessages } from "@/content";
+import { PolicyLink } from "./policy/PolicyLink";
 import { Select } from "./ring/Select";
 
 const values: readonly string[] = contactInterests;
@@ -150,7 +151,15 @@ export function ContactForm({
         <label className="checkbox-label">
           <input type="checkbox" name="consent" required />
           <span>
-            {t.consent} <a href={`/${locale}/privacy`}>{t.privacy}</a>
+            {t.consentStart}{" "}
+            <PolicyLink policy="privacy" locale={locale}>
+              {t.privacy}
+            </PolicyLink>{" "}
+            {t.consentAnd}{" "}
+            <PolicyLink policy="terms" locale={locale}>
+              {t.terms}
+            </PolicyLink>
+            {t.consentEnd}
           </span>
         </label>
         <button

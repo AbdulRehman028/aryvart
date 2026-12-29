@@ -24,6 +24,7 @@ describe("Aryvart commercial boundaries", () => {
       "partners",
       "resources",
       "privacy",
+      "terms",
     ]);
     expect(frenchCompany(company).pages.map((page) => page.slug)).toEqual(
       slugs,

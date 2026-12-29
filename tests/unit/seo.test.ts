@@ -27,7 +27,7 @@ it("excludes unapproved French content from search discovery", () => {
     follow: false,
   });
   const urls = makeSitemap(company).map((entry) => entry.url);
-  expect(urls).toHaveLength(10);
+  expect(urls).toHaveLength(11);
   expect(urls.some((url) => url.includes("/fr"))).toBe(false);
 });
 
@@ -39,7 +39,7 @@ it("publishes approved French URLs and alternates when approved", () => {
     follow: true,
   });
   const urls = makeSitemap(company).map((entry) => entry.url);
-  expect(urls).toHaveLength(20);
-  expect(new Set(urls).size).toBe(20);
+  expect(urls).toHaveLength(22);
+  expect(new Set(urls).size).toBe(22);
   expect(urls.some((url) => url.includes("/fr"))).toBe(true);
 });

@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getMessages, type Company } from "@/content";
+import { getMessages, isPolicy, policyUpdated, type Company } from "@/content";
 import { metadata } from "@/lib";
 import { ContactSection } from "./ContactSection";
+import { PolicyLink } from "./policy/PolicyLink";
+import { PolicyText } from "./policy/PolicyText";
 import { ProductDirectory } from "./ProductDirectory";
 import { ContactDetails } from "./ring/ContactDetails";
 import { Icon, type IconName } from "./ring/Icon";
@@ -70,6 +72,11 @@ export function ContentPage({
             </Link>
             <h1>{title}</h1>
             <p className="lead">{intro}</p>
+            {isPolicy(slug) && (
+              <p className="policy-updated">
+                {t.updated} {policyUpdated[locale]}
+              </p>
+            )}
           </div>
           {hasArt(slug) && <PageArt slug={slug} locale={locale} />}
         </div>
@@ -87,10 +94,10 @@ export function ContentPage({
             <p>{local.description}</p>
             <ContactDetails locale={locale} />
             <p>{t.contactNote}</p>
-            <Link className="text-link" href={`/${locale}/privacy`}>
+            <PolicyLink className="text-link" policy="privacy" locale={locale}>
               {t.privacy}
               <Icon name="arrow" />
-            </Link>
+            </PolicyLink>
           </aside>
         </section>
       ) : icons ? (
@@ -119,7 +126,7 @@ export function ContentPage({
         </section>
       ) : (
         <section className="container section editorial">
-          <nav aria-label={locale === "fr" ? "Sur cette page" : "On this page"}>
+          <nav aria-label={t.onThisPage}>
             {page!.sections.map((item, index) => (
               <a href={`#section-${index}`} key={item.title}>
                 {item.title}
@@ -129,8 +136,14 @@ export function ContentPage({
           <div>
             {page!.sections.map((item, index) => (
               <article id={`section-${index}`} key={item.title}>
-                <h2>{item.title}</h2>
-                <p>{item.body}</p>
+                <h2>
+                  {isPolicy(slug) ? `${index + 1}. ${item.title}` : item.title}
+                </h2>
+                {isPolicy(slug) ? (
+                  <PolicyText section={item} />
+                ) : (
+                  <p>{item.body}</p>
+                )}
               </article>
             ))}
           </div>
@@ -141,7 +154,7 @@ export function ContentPage({
       )}
       {slug === "technology" && <FitSection locale={locale} link={false} />}
       {slug === "about" && <GroupSection locale={locale} />}
-      {slug !== "contact" && slug !== "privacy" && (
+      {slug !== "contact" && !isPolicy(slug) && (
         <CallToAction locale={locale} />
       )}
     </>
