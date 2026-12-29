@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { getHome, type Locale } from "@/content";
 import type { ProductName } from "@/content/products";
 import { Icon } from "./Icon";
@@ -30,7 +31,14 @@ export function ProductArt({
     return (
       <div className="art art-interview" aria-hidden="true">
         <div className="interview-frame">
-          <Person tone="b" />
+          <Image
+            className="interview-person"
+            src="/images/people/candidate.webp"
+            alt=""
+            width={712}
+            height={720}
+            sizes="280px"
+          />
           <span className="interview-question">{art.question}</span>
           <span className="interview-bar">
             <Icon name="voice" />

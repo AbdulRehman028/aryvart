@@ -128,38 +128,14 @@
   overflow: hidden;
   border-radius: 50%;
 }
-.person-skin {
-  fill: #f2bd98;
+.person rect {
+  fill: #9fd4f7;
 }
-.person-face {
-  fill: none;
-  stroke: #2a1a33;
-  stroke-linecap: round;
-  stroke-width: 2.4;
+.person-b rect {
+  fill: #ffd4e6;
 }
-.person-hair {
-  fill: #3a2430;
-}
-.person-top {
-  fill: #2b9be0;
-}
-.person-b .person-skin {
-  fill: #c98a63;
-}
-.person-b .person-hair {
-  fill: #221a36;
-}
-.person-b .person-top {
-  fill: #f68b2c;
-}
-.person-c .person-skin {
-  fill: #ffd3b4;
-}
-.person-c .person-hair {
-  fill: #a4501f;
-}
-.person-c .person-top {
-  fill: #b80f62;
+.person-c rect {
+  fill: #ffe08a;
 }
 .art {
   position: relative;
@@ -198,13 +174,13 @@
   border-radius: 22px 22px 0 0;
   background: #ffd4e6;
 }
-.interview-frame .person {
+.interview-person {
   position: absolute;
-  bottom: -2px;
-  left: 50%;
-  width: 230px;
-  height: 230px;
-  border-radius: 0;
+  bottom: 0;
+  left: 71%;
+  width: auto;
+  max-width: none;
+  height: 240px;
   translate: -50% 0;
 }
 .interview-question {
@@ -212,7 +188,7 @@
   z-index: 1;
   top: 16px;
   left: 16px;
-  max-width: 190px;
+  max-width: 160px;
   padding: 10px 14px;
   border-radius: 4px 16px 16px;
   background: #fff;
@@ -528,12 +504,16 @@
   .poster.tone-plain {
     grid-column: 1 / -1;
   }
+  .interview-person {
+    left: 79%;
+  }
   .interview-notes {
     position: absolute;
-    right: 34px;
     bottom: 78px;
+    left: 36px;
     z-index: 2;
-    padding: 12px;
+    max-width: 164px;
+    padding: 10px 12px;
     border-radius: 16px;
   }
   .interview-notes i,
